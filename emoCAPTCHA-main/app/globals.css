@@ -1,0 +1,712 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Minimal global styles for stability and easier debugging */
+@layer base {
+  :root {
+    --bg: 248 250 252; /* light background */
+    --fg: 30 41 59;    /* foreground text */
+    
+    /* Animation variables */
+    --animation-timing: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  html.dark {
+    --bg: 15 23 42;
+    --fg: 241 245 249;
+  }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--fg));
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.4;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  /* CSS Animations */
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+  }
+  
+  @keyframes pulse-slow {
+    0% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+    100% { opacity: 0.3; }
+  }
+  
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes fade-in-up {
+    from { 
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+}
+
+@layer components {
+  /* Simple centered container */
+  .container {
+    max-width: 72rem; /* ~1152px */
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Basic card used by the app */
+  .card {
+    border-radius: 0.5rem;
+    background-color: rgba(255,255,255,0.95);
+    padding: 1.25rem;
+    box-shadow: 0 6px 18px rgba(2,6,23,0.06);
+    transition: all 0.3s var(--animation-timing);
+  }
+  .dark .card {
+    background-color: #0f172a; /* slate-900 */
+  }
+
+  /* Header / hero (calligraphy headline) */
+  .site-header {
+    width: 100%;
+    padding: 2rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(var(--bg));
+    transition: background-color 0.3s ease;
+  }
+
+  .site-inner {
+    max-width: 72rem;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .hero-title {
+    font-family: var(--font-pacifico), cursive;
+    font-size: 2rem;
+    line-height: 1;
+    color: rgb(var(--fg));
+    text-shadow: 0 3px 10px rgba(2,6,23,0.06);
+    letter-spacing: -0.5px;
+    transition: color 0.3s ease;
+  }
+
+  .theme-toggle-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.6rem; /* larger */
+    padding: 0.8rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: transform .12s ease;
+    z-index: 40;
+  }
+  .theme-toggle-btn:focus-visible { outline: 3px solid rgba(251,146,60,0.12); }
+
+  /* Media should cover its container */
+  .media-cover {
+    width: 100%;
+  }
+  
+  /* Animation utility classes */
+  .animate-float {
+    animation: float 6s infinite ease-in-out;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse-slow 3s infinite ease-in-out;
+  }
+  
+  .fade-in {
+    animation: fade-in 0.5s var(--animation-timing);
+  }
+  
+  .fade-in-up {
+    animation: fade-in-up 0.7s var(--animation-timing);
+  }
+  
+  .animate-scan {
+    animation: scan 2s infinite alternate-reverse linear;
+  }
+}
+  /* UI Pattern Utilities */
+  .bg-grid-white\/5 {
+    background-size: 20px 20px;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                     linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  }
+  
+  .bg-grid-8 {
+    background-size: 8px 8px;
+  }
+  
+  .mask-radial-gradient {
+    mask-image: radial-gradient(circle at center, white 60%, transparent 100%);
+  }
+  
+  .emoji-display {
+    position: relative;
+    display: inline-block;
+    transform-style: preserve-3d;
+    transition: all 0.5s var(--animation-timing);
+  }
+  
+  .emoji-display:hover {
+    transform: scale(1.05) rotate(5deg);
+  }
+
+  /* Media should cover its container */
+  .media-cover {
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Plain buttons for development */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.375rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(0,0,0,0.08);
+    background: #f3f4f6;
+    color: #111827;
+    cursor: pointer;
+  }
+  .dark .btn {
+    background: #111827;
+    color: #f8fafc;
+    border-color: rgba(234, 15, 15, 0.06);
+  }
+
+  /* Scene / two-panel layout -------------------------------------------------- */
+  .scene {
+    padding: 2.5rem 1rem;
+  }
+
+  /* Use a flex layout so panels reliably stay side-by-side and scale down
+     without collapsing into a single column. This prevents stacking issues. */
+  .two-panel {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    max-width: 72rem;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+  .two-panel > .left-panel,
+  .two-panel > .right-panel {
+    flex: 1 1 0px; /* grow and shrink evenly */
+    min-width: 220px;
+  }
+
+  /* Square panel and actions below each panel */
+  .panel-box {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* force square */
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* ensure footer sits below the inner content */
+    color: rgb(var(--fg)); /* make text inside panels readable in both themes */
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.5));
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 30px rgba(2,6,23,0.08);
+    /* Prevent panels from becoming extremely tall when inner content can grow. */
+    max-height: min(72vh, 760px);
+    min-height: 220px;
+    overflow: hidden;
+  }
+
+  /* Make emoji larger and ensure it remains visible */
+  .panel-box .emoji-display {
+    font-size: 6rem !important;
+    line-height: 1;
+    filter: none;
+    text-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+  }
+
+  /* Center the small header block in panels */
+  .panel-box .flex.items-start.justify-between {
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+  
+  /* Force all text to use proper colors in light mode */
+  .text-slate-900, .text-slate-800, .text-slate-600 {
+    color: rgb(30 41 59) !important; /* slate-800 */
+  }
+
+  /* Override global .card sizing when used on panel-box so panels can flex */
+  .panel-box.card {
+    max-width: none;
+    width: 100%;
+    padding: 1.25rem;
+  }
+
+  /* Make the inner area grow and allow the video/image to absolutely fill it */
+  .panel-inner {
+    position: relative;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 120px;
+  }
+
+  /* Ensure images and videos inside panel-inner fill it */
+  .panel-inner video,
+  .panel-inner img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .dark .panel-box {
+    background: linear-gradient(180deg, rgba(17,24,39,0.9), rgba(15,23,42,0.92));
+  }
+
+  /* Ensure the main content area inside a panel can scroll if needed without stretching the panel */
+  .panel-box > .flex-1 {
+    overflow: auto;
+    max-height: 100%;
+  }
+
+  /* panel-actions sit below the panel-box and never overlap it */
+  .panel-actions {
+    margin-top: 1rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* Ensure footer/buttons inside panels do not overlap and are full width */
+  .panel-box .card-footer {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0;
+    margin-top: 0.75rem;
+    justify-content: center;
+  }
+
+  /* Ensure right panel footer sits below the panel-inner and does not overlay */
+  .video-card > .card-footer {
+    margin-top: 0.75rem;
+    z-index: 2;
+    position: relative;
+  }
+
+  .two-panel .left-panel {
+    display: flex;
+    justify-content: center;
+  }
+
+  .two-panel .right-panel {
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Entrance animation */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in-up { animation: fadeUp .5s ease both; }
+
+  /* Option B: keep the two panels side-by-side by scaling their aspect ratio
+     down on narrower viewports. This prevents stacking while keeping a usable
+     height for each panel. */
+  @media (max-width: 1024px) {
+    .two-panel {
+      gap: 1rem;
+      align-items: start;
+    }
+    .panel-box {
+      /* make panels more landscape (shorter) so two can fit comfortably */
+      aspect-ratio: 4 / 3;
+      padding: 0.9rem;
+    }
+    .panel-actions { margin-top: 0.6rem; gap: 0.75rem; }
+    .two-panel .right-panel, .two-panel .left-panel { justify-content: center; }
+    .card, .video-card { max-width: 100%; }
+    
+    /* Ensure emoji shows up properly */
+    .panel-box .emoji-display {
+      font-size: 5rem !important;
+      height: 120px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .two-panel {
+      gap: 0.5rem;
+    }
+    .panel-box {
+      /* reduce height further to avoid excessive vertical space */
+      aspect-ratio: 16 / 9;
+      padding: 0.5rem;
+    }
+    .panel-actions { flex-direction: column; width: 100%; }
+    .panel-actions > * { width: 100%; }
+    .two-panel .right-panel, .two-panel .left-panel { justify-content: stretch; }
+    .card, .video-card { max-width: 100%; }
+    .card-footer { flex-direction: column; align-items: stretch; }
+    button[data-slot="button"], .btn { width: 100%; }
+    
+    /* Smaller emoji for very small screens */
+    .panel-box .emoji-display {
+      font-size: 4rem !important;
+      height: 80px;
+    }
+  }
+
+@layer utilities {
+  /* Center everything on screen */
+  .center-screen {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Vertical stacking helper */
+  .stack-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+/* Design tokens & warmer accent ------------------------------------------------ */
+:root {
+  --bg: 248 250 252;
+  --fg: 30 41 59;
+  --card-bg: 255 255 255; /* card light */
+  --accent: 251 146 60; /* warm orange (orange-400) */
+  --accent-600: 234 88 12; /* deeper warm tone */
+  --muted: 14 22 34; /* dark muted */
+}
+
+.dark :root {
+  --bg: 15 23 42;
+  --fg: 241 245 249;
+  --card-bg: 17 24 39; /* slate-900 */
+  --muted: 241 245 249;
+}
+
+/* Buttons & card footer (Step A) --------------------------------------------- */
+.card {
+  /* keep overflow visible while we shape the footer */
+  overflow: visible;
+}
+
+.card-footer {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+}
+
+/* Base button reset for the app - use data-slot="button" and .btn */
+button[data-slot="button"], .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 3rem;
+  padding: 0 .75rem;
+  border-radius: 9999px; /* pill */
+  border: 1px solid rgba(0,0,0,0.06);
+  background: rgb(var(--card-bg));
+  color: rgb(var(--muted));
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(2,6,23,0.06);
+  transition: transform .18s ease, box-shadow .18s ease, background-color .12s ease;
+}
+
+/* Primary button style (Capture & Verify) */
+button[data-slot="button"].primary, .btn.primary, button.bg-blue-600 {
+  background: linear-gradient(180deg, rgb(var(--accent)) 0%, rgb(var(--accent-600)) 100%);
+  color: white;
+  border-color: transparent;
+}
+
+/* Secondary (Shuffle) */
+button[data-slot="button"].secondary, .btn.secondary {
+  background: rgba(2,6,23,0.88);
+  color: white;
+  border-color: transparent;
+}
+
+/* Hover / focus states */
+button[data-slot="button"], .btn {
+  outline: none;
+}
+
+button[data-slot="button"]:hover, .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(2,6,23,0.12);
+}
+
+button[data-slot="button"]:active, .btn:active {
+  transform: translateY(-1px) scale(.995);
+}
+
+button[data-slot="button"]:focus-visible, .btn:focus-visible {
+  box-shadow: 0 0 0 4px rgba(251,146,60,0.12), 0 10px 24px rgba(2,6,23,0.12);
+}
+
+/* Responsive stacking: side-by-side on md+, full-width stacked on small screens */
+@media (max-width: 640px) {
+  .card-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  button[data-slot="button"], .btn {
+    width: 100%;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  button[data-slot="button"], .btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Emoji animation and micro-interactions ------------------------------------ */
+@keyframes floatY {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+.animate-float {
+  animation: floatY 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.emoji-display {
+  font-size: 3.5rem; /* fallback */
+  line-height: 1;
+  display: inline-block;
+  transition: transform .18s ease, filter .18s ease;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.1));
+}
+.emoji-display:hover {
+  transform: translateY(-6px) scale(1.03);
+  filter: drop-shadow(0 8px 20px rgba(2,6,23,0.12));
+}
+
+/* New Emoji Captcha Layout */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.emoji-display {
+  font-size: 8rem;
+  line-height: 1.2;
+  margin: 0.5rem 0;
+}
+
+/* Camera scan animation */
+@keyframes scan {
+  0% { transform: translateY(0); opacity: 0.7; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+.animate-scan {
+  animation: scan 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Custom styles for the new flat design */
+.fade-in-up {
+  animation: fadeUp 0.5s ease-out both;
+}
+
+/* Error message styling */
+.permission-denied {
+  color: #ef4444;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+
+/* Video / camera card styling ------------------------------------------------ */
+.video-card {
+  border-radius: 0.5rem;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+  padding: 0.25rem;
+  display: flex;
+  flex-direction: column;
+}
+.video-card .panel-inner {
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 8px 22px rgba(2,6,23,0.14);
+  width: 100%;
+  flex: 1 1 auto;
+}
+
+/* Make sure text inside cards uses the panel color variable too */
+.card, .card * {
+  color: inherit;
+}
+
+.panel-box .emoji-display:empty {
+    border: 2px dashed rgba(0,0,0,0.1);
+    border-radius: 1rem;
+    min-width: 100px;
+    min-height: 100px;
+  }
+  
+  /* Visual indicators to improve user guidance */
+  .right-panel .panel-inner::before {
+    content: "📸 Camera";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    z-index: 5;
+  }
+  
+  .left-panel .panel-box::before {
+    content: "Make this face ↓";
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+/* Small accessibility helpers */
+.sr-only { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+
+/* Normalize dark-mode tokens */
+html.dark {
+  --bg: 15 23 42;
+  --fg: 241 245 249;
+  --card-bg: 17 24 39; /* slate-900 */
+  --muted: 241 245 249;
+}
+
+/* Make sure common text utility classes show a readable color in dark mode */
+html.dark .text-slate-900,
+html.dark .text-gray-700,
+html.dark .text-gray-800,
+html.dark .text-gray-500 {
+  color: rgb(var(--fg)) !important;
+}
+
+/* Dark mode transitions */
+html.light body,
+html.dark body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Ensure dark mode is properly applied to the root elements */
+html.dark body {
+  background-color: rgb(2, 6, 23);
+  color: rgb(241, 245, 249);
+}
+
+/* Make sure all cards and dialogs respect dark mode */
+html.dark .bg-white {
+  background-color: rgb(17, 24, 39) !important;
+}
+
+html.dark .border-slate-200 {
+  border-color: rgb(30, 41, 59) !important;
+}
+
+html.dark .text-slate-900 {
+  color: rgb(241, 245, 249) !important;
+}
+
+html.dark .text-slate-700,
+html.dark .text-slate-600,
+html.dark .text-slate-500 {
+  color: rgb(148, 163, 184) !important;
+}
+
+/* Ensure emoji display is always visible */
+.emoji-display {
+  filter: none !important;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
