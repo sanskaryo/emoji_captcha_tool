@@ -12,57 +12,26 @@ export default function ThemeToggle(): React.ReactElement {
 
   useEffect(() => {
     try {
-      // Check local storage first
-      const savedTheme = localStorage.getItem('theme')
-      
-      if (savedTheme === 'dark') {
+      const saved = localStorage.getItem('theme')
+      if (saved === 'dark') {
         document.documentElement.classList.add('dark')
-        document.documentElement.classList.remove('light')
         setIsDark(true)
-      } else if (savedTheme === 'light') {
+      } else if (saved === 'light') {
         document.documentElement.classList.remove('dark')
-        document.documentElement.classList.add('light')
         setIsDark(false)
-      } else {
-        // If no saved theme, check system preference
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-        if (prefersDark) {
-          document.documentElement.classList.add('dark')
-          document.documentElement.classList.remove('light')
-          setIsDark(true)
-          localStorage.setItem('theme', 'dark')
-        } else {
-          document.documentElement.classList.remove('dark')
-          document.documentElement.classList.add('light')
-          setIsDark(false)
-          localStorage.setItem('theme', 'light')
-        }
       }
     } catch {
-      // Fallback to light mode if localStorage is not available
-      document.documentElement.classList.remove('dark')
-      document.documentElement.classList.add('light')
-      setIsDark(false)
+      // ignore
     }
   }, [])
 
   const toggle = () => {
-    const nowDark = !isDark
-    
-    if (nowDark) {
-      document.documentElement.classList.add('dark')
-      document.documentElement.classList.remove('light')
-    } else {
-      document.documentElement.classList.remove('dark')
-      document.documentElement.classList.add('light')
-    }
-    
+    const nowDark = document.documentElement.classList.toggle('dark')
     try {
       localStorage.setItem('theme', nowDark ? 'dark' : 'light')
     } catch {
-      // ignore localStorage errors
+      // ignore
     }
-    
     setIsDark(nowDark)
   }
 

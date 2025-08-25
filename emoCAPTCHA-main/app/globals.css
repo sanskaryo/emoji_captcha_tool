@@ -7,9 +7,6 @@
   :root {
     --bg: 248 250 252; /* light background */
     --fg: 30 41 59;    /* foreground text */
-    
-    /* Animation variables */
-    --animation-timing: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   html.dark {
@@ -30,41 +27,6 @@
     color: rgb(var(--fg));
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     line-height: 1.4;
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-  
-  /* CSS Animations */
-  @keyframes float {
-    0% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-    100% { transform: translateY(0px); }
-  }
-  
-  @keyframes pulse-slow {
-    0% { opacity: 0.3; }
-    50% { opacity: 0.6; }
-    100% { opacity: 0.3; }
-  }
-  
-  @keyframes fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  
-  @keyframes fade-in-up {
-    from { 
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to { 
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  @keyframes scan {
-    0% { transform: translateY(-100%); }
-    100% { transform: translateY(100%); }
   }
 }
 
@@ -84,7 +46,6 @@
     background-color: rgba(255,255,255,0.95);
     padding: 1.25rem;
     box-shadow: 0 6px 18px rgba(2,6,23,0.06);
-    transition: all 0.3s var(--animation-timing);
   }
   .dark .card {
     background-color: #0f172a; /* slate-900 */
@@ -97,8 +58,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: rgb(var(--bg));
-    transition: background-color 0.3s ease;
   }
 
   .site-inner {
@@ -119,7 +78,6 @@
     color: rgb(var(--fg));
     text-shadow: 0 3px 10px rgba(2,6,23,0.06);
     letter-spacing: -0.5px;
-    transition: color 0.3s ease;
   }
 
   .theme-toggle-btn {
@@ -137,57 +95,6 @@
   /* Media should cover its container */
   .media-cover {
     width: 100%;
-  }
-  
-  /* Animation utility classes */
-  .animate-float {
-    animation: float 6s infinite ease-in-out;
-  }
-  
-  .animate-pulse-slow {
-    animation: pulse-slow 3s infinite ease-in-out;
-  }
-  
-  .fade-in {
-    animation: fade-in 0.5s var(--animation-timing);
-  }
-  
-  .fade-in-up {
-    animation: fade-in-up 0.7s var(--animation-timing);
-  }
-  
-  .animate-scan {
-    animation: scan 2s infinite alternate-reverse linear;
-  }
-}
-  /* UI Pattern Utilities */
-  .bg-grid-white\/5 {
-    background-size: 20px 20px;
-    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-                     linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  }
-  
-  .bg-grid-8 {
-    background-size: 8px 8px;
-  }
-  
-  .mask-radial-gradient {
-    mask-image: radial-gradient(circle at center, white 60%, transparent 100%);
-  }
-  
-  .emoji-display {
-    position: relative;
-    display: inline-block;
-    transform-style: preserve-3d;
-    transition: all 0.5s var(--animation-timing);
-  }
-  
-  .emoji-display:hover {
-    transform: scale(1.05) rotate(5deg);
-  }
-
-  /* Media should cover its container */
-  .media-cover {
     height: 100%;
     object-fit: cover;
     display: block;
@@ -405,6 +312,7 @@
       height: 80px;
     }
   }
+}
 
 @layer utilities {
   /* Center everything on screen */
@@ -666,47 +574,5 @@ html.dark .text-gray-500 {
   color: rgb(var(--fg)) !important;
 }
 
-/* Dark mode transitions */
-html.light body,
-html.dark body {
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-html.light {
-  color-scheme: light;
-}
-
-html.dark {
-  color-scheme: dark;
-}
-
-/* Ensure dark mode is properly applied to the root elements */
-html.dark body {
-  background-color: rgb(2, 6, 23);
-  color: rgb(241, 245, 249);
-}
-
-/* Make sure all cards and dialogs respect dark mode */
-html.dark .bg-white {
-  background-color: rgb(17, 24, 39) !important;
-}
-
-html.dark .border-slate-200 {
-  border-color: rgb(30, 41, 59) !important;
-}
-
-html.dark .text-slate-900 {
-  color: rgb(241, 245, 249) !important;
-}
-
-html.dark .text-slate-700,
-html.dark .text-slate-600,
-html.dark .text-slate-500 {
-  color: rgb(148, 163, 184) !important;
-}
-
-/* Ensure emoji display is always visible */
-.emoji-display {
-  filter: none !important;
-  text-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
+/* Removed previous diagnostic !important overrides. The app now uses
+   the designed button, footer and card styles implemented above. */
